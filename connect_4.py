@@ -1,6 +1,6 @@
 """
 Connecta 4 — Plantilla per al Laboratori 2 (Introducció a la Programació)
-x
+
 Entrega:
 - Un únic fitxer Python: PNNN_TNN_P3_U1_U2.py
 - Ha d'executar-se localment amb: `python PNNN_TNN_P2_U1_U2.py`
@@ -86,8 +86,49 @@ screen = None   # per a pygame
 
 # =========================
 # Escriviu aquí les vostres funcions !!!!!!!!
-# =========================
+def ask_yes_no(prompt: str) -> bool:
+    pregunta = input(f"{prompt}  (y/n) : ") 
+    pregunta = pregunta.lower()     
+    pregunta = pregunta.strip() 
+    #transformem la variable pregunta per fer una comparació més curta  
+    if pregunta == "yes" or pregunta == "y" :   
+        return True 
+    elif pregunta == "no" or pregunta == "n" :  
+        return False    
+    else:   
+        #fem un bucle per si s'equivoca al premer les lletres i acaba amb   
+        #uns nous condicionals perque la funció retorni valors
+        while not(pregunta == "yes" or pregunta == "y" or pregunta == "no" or pregunta == "n"):
+            pregunta = input("ERROR (y/n) : ")
+            pregunta = pregunta.lower() 
+            pregunta = pregunta.strip()
+        if pregunta == "yes" or pregunta == "y" : 
+            return True
+        else: 
+            return False
 
+def read_int_in_range(prompt: str, low: int, high: int) -> int:
+    i= 0
+    #fem un bucle amb la variable i perque només se surti d'aquest en arribar al return
+    while i == 0 : 
+        try : 
+            #com estem dins del while sempre demanarà el valor de num fins que compleixi el condicional
+            num = int(input(prompt))
+            if num >= low and num <= high : 
+                return num
+            else : 
+                 print("ERROR VALOR FORA DE RANG")
+        #el try-except és perque en cas d'equivocar-se en el input que no falli el programa
+        except ValueError : 
+            print("ERROR TECLA NO RECONEGUDA")
+
+def read_color(prompt: str) -> tuple[int, int, int]:
+    #aprofitem la funció que hem definit anteriorment
+    #per detectar que els valors dels colors estiguin en rang
+    r = read_int_in_range(f"{prompt} -Vermell(R) : "  , 0 , 255)
+    g = read_int_in_range(f"{prompt} -Verd(G) : " , 0 , 255)
+    b = read_int_in_range(f"{prompt} -Blau(B) : " , 0 , 255)
+    return (r , g , b)
 # Part 1: Configuració (es crida abans d'iniciar el bucle principal)
 def get_config():
     """ PENDENT ALUMNES: Actualment NO FA RES. Hauria de preguntar a l'usuari si vol modificar condicions, com ara:
@@ -107,7 +148,22 @@ def get_config():
     """
 
     # PENDENT: afegeix tot el codi necessari
-    return None
+    if ask_yes_no( "vol cambiar la configuració per defecte?") == True : 
+
+        if ask_yes_no("vol jugar contra la màquina?") == True : 
+            jugador_1 = 1
+            jugador_2 = None
+
+        else:
+            jugador_1 = 1
+            jugador_2 = 2
+        
+        colors_j1 = read_color("Colors del jugador 1 " )
+        colors_j2 = read_color("Colors del jugador 2 " )
+
+        
+
+    return jugador_1 , jugador_2 , colors_j1 , colors_j2
 
 # defineix aquí totes les funcions addicionals que calguin per a la configuració
 # mantén-ho net, clar i ben estructurat
