@@ -86,6 +86,16 @@ screen = None   # per a pygame
 
 # =========================
 # Escriviu aquí les vostres funcions !!!!!!!!
+def crear_taulell(rows : int , cols : int) -> list[list[int]] : 
+    board = []
+    for i in range(rows) :
+        fila = [0] * cols
+        board.append(fila)
+    return board
+
+
+    
+
 def ask_yes_no(prompt: str) -> bool:
     pregunta = input(f"{prompt}  (y/n) : ") 
     pregunta = pregunta.lower()     
@@ -148,18 +158,25 @@ def get_config():
     """
 
     # PENDENT: afegeix tot el codi necessari
+    jugador_1 = True 
+    jugador_2 = False 
+    colors_j1 = RED
+    colors_j2 = YELLOW
     if ask_yes_no( "vol cambiar la configuració per defecte?") == True : 
 
         if ask_yes_no("vol jugar contra la màquina?") == True : 
-            jugador_1 = 1
-            jugador_2 = None
+            jugador_1 = True
+            jugador_2 = False
 
         else:
-            jugador_1 = 1
-            jugador_2 = 2
+            jugador_1 = True
+            jugador_2 = True
         
         colors_j1 = read_color("Colors del jugador 1 " )
         colors_j2 = read_color("Colors del jugador 2 " )
+    
+    
+        
 
         
 
