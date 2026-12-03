@@ -88,7 +88,7 @@ screen = None   # per a pygame
 # Escriviu aquí les vostres funcions !!!!!!!!
 
 def crear_taulell(rows : int , cols : int) -> list[list[int]] : 
-"""Crea matrius amb dos parametres qu l'usuari introdueix (nombre de files , nombre de columnes)"""
+    """Crea matrius amb dos parametres qu l'usuari introdueix (nombre de files , nombre de columnes)"""
     taulell = []
     for i in range(rows) :
         fila = [0] * cols
@@ -96,12 +96,12 @@ def crear_taulell(rows : int , cols : int) -> list[list[int]] :
     return taulell
 
 def escollir_jugador_inicial() -> int : 
-"""Escolleix un nombre aleatori entre el 1 i el 2 per veure quin jugador té el torn inicial"""
+    """Escolleix un nombre aleatori entre el 1 i el 2 per veure quin jugador té el torn inicial"""
     inici = randint( 1 , 2 )
     return inici
 
 def columna_disponible(board : list[list[int]] , columna : int) -> bool : 
-"""comprova si la columna introduïda té algún espai disponible"""
+    """comprova si la columna introduïda té algún espai disponible"""
     #per veure que la columna estiugui en el rang comprovem que estigui dins dels limits de la longitud de les files
     if 0 <= columna < len(board[0]) : 
         #mirem la primera fila ja que si aquessta no es lliure les de sota tampoc
@@ -113,7 +113,7 @@ def columna_disponible(board : list[list[int]] , columna : int) -> bool :
         return False
 
 def minim_disponible(board :list[list[int]] , columna : int) -> int | None : 
-"""busca la fila que té un espai disponible i es troba més inferior en la matriu respecte la columna introduïda"""
+   """busca la fila que té un espai disponible i es troba més inferior en la matriu respecte la columna introduïda"""
    disponible = None
    #truquem la funció anterior per provar la disponibilitat de la columna
    if columna_disponible(board , columna) == True : 
@@ -125,17 +125,66 @@ def minim_disponible(board :list[list[int]] , columna : int) -> int | None :
        return disponible
 
 def escollir_maquina_dumb(board : list[list[int]]) -> int : 
-"""escolleix una columna aleatoria qualsevol de la matriu assegurant que estigui amb algún espai disponible"""
-     columna_A = randint( 0 , len(board[0]) -1 )
+    """escolleix una columna aleatoria qualsevol de la matriu assegurant que estigui amb algún espai disponible"""
+    columna_A = randint( 0 , len(board[0]) -1 )
      #fem el randint de 0 a len(board) - 1 per poder trobar columnes del 0 a 6 en aquest cas i no de 1 a 7
-     while not columna_disponible(board , columna_A) : 
+    while not columna_disponible(board , columna_A) : 
      #ens asegurem que la columna aleatoria estigui disponible
          columna_A = randint(0 , len(board[0]) - 1)   
-     return columna_A
+    return columna_A
+
+def qui_guanya(jugador, board):
+    columnes = len(board[0])
+    files = len(board)
+
+    for f in range (files):
+        for c in range (columnes - 3) : 
+            if (board[f][c] == jugador 
+                and board[f][c+1] == jugador
+                and board[f][c+2] == jugador
+                and board[f][c+3] == jugador) : 
+                return True
+#Comprovem si hi ha 4 fitxes en línia en horitzontal mirant si i ha 4 espais seguits que siguin del mateix jugador
+
+    for f in range (files - 3):
+        for c in range (columnes) : 
+            if (board[f][c] == jugador 
+                and board[f+1][c] == jugador
+                and board[f+2][c] == jugador
+                and board[f+3][c] == jugador) : 
+                return True
+#Comprovem si hi ha 4 fitxes en línia en vertical mirant si i ha 4 espais seguits que siguin del mateix jugador
+
+    for f in range (files - 3):
+        for c in range (columnes-3) : 
+            if (board[f][c] == jugador 
+                and board[f+1][c+1] == jugador
+                and board[f+2][c+2] == jugador
+                and board[f+3][c+3] == jugador) : 
+                return True
+#Comprovem si hi ha 4 fitxes en diagonal oberta mirant si i ha 4 espais seguits que siguin del mateix jugador
+    for f in range (files, 3):
+        for c in range (columnes-3) : 
+            if (board[f][c] == jugador 
+                and board[f-1][c+1] == jugador
+                and board[f-2][c+2] == jugador
+                and board[f-3][c+3] == jugador) : 
+                return True
+ #Comprovem si hi ha 4 fitxes en diagonal tancada mirant si i ha 4 espais seguits que siguin del mateix jugador           
+    return False
+
+def torn_maquina(board, jugador_maquina, color_maquina):
+    col = escollir_maquina_dumb(board)
+    #demanem a la funció que esculli una columna
+
+    fila = minim_disponible(board, col)
+    #demanem a la funció que trobi la fila en la que cau
+
+    posar_fitxa(board, fila, col, color_maquina, jugador_maquina)
+    #posem la fitxa
 
 def posar_fitxa(board, fila, col, color, jugador):
-    board[fila][col] = jugador          
-#Primer s'assigna a l'espai el número del jugador
+    board[fila][col] = jugador
     place_piece(col, fila, color)
 #Pintem la fitxa al pygame
 
@@ -348,6 +397,10 @@ def main():
 
         else: 
             print("COMENÇA LA MÀQUINA")
+            col = escollir_maquina_dumb(board)
+            fila = minim_disponible(board, col)
+            posar_fitxa(board, fila, col, colors_j2, 2) 
+            torn = seguent_jugador(torn)
 
 
 
@@ -361,6 +414,7 @@ def main():
     draw_board() # el tauler es dibuixa a l'inici
 
     running = True
+    game_over = False
     while running:
         event = pygame.event.wait()  # espera bloquejant fins que arribi un esdeveniment
         # només considerem 2 esdeveniments: QUIT (tancar la finestra) i 
@@ -369,21 +423,36 @@ def main():
             running = False
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             col = handle_mouse_click(event.pos) # retorna el número de columna o None
-            if col is not None: # el/la jugador/a ha clicat triant una columna
-            
-                # PENDENT ALUMNES:
-                # comprova si la columna té espai lliure
-                # troba la fila lliure més baixa d'aquesta columna
-                # actualitza l'estat del tauler (tenint en compte quin jugador juga)
-                # crida place_piece() per pintar la nova fitxa
-                paint_piece_demo(col) # crida place_piece() aquí només per a la demo
-                # detecta si hi ha 4 en línia -> si el joc ha acabat -> running = False
-                # si no ha acabat, si vs_machine fes el moviment de la màquina, altrament canvia de jugador (1<->2)
+            #commprovem que el clic sigui en espai i columna vàlid
+            if col is not None and columna_disponible(board, col):
+                #torn del jugador humà
+                fila = minim_disponible(board , col)
+                if torn == 1 : 
+                    color_actual = colors_j1 
+                else : 
+                    color_actual = colors_j2
+                posar_fitxa(board, fila, col, color_actual, torn)
 
-                # AIXÒ SÓN NOMÉS PISTES, L'ORDRE POT SER DIFERENT
-                # PERÒ FES-HO TOT D'UNA MANERA BEN ESTRUCTURADA
-                # DEFINEIX I TRUCA TANTES FUNCIONS COM CONSIDERIS CONVENIENT
+                if qui_guanya(torn , board) : 
+                    print(f"GUANYA EL JUGADOR {torn}")
+                    game_over = True
+                elif empat(board) : 
+                    print("EMPAT NO QUEDA ESPAI AL TAULELL")
+                    game_over = True
+                else : 
+                    torn = seguent_jugador(torn)
 
+                if vs_machine and not game_over and torn == 2: 
+                    torn_maquina(board , 2 , colors_j2)
+
+                    if qui_guanya(2, board): 
+                        print("HA GUANYAT LA MÀQUINA")
+                        game_over = True
+                    elif empat(board) : 
+                        print("EMPAT NO QUEDA ESPAI AL TAULELL")
+                        game_over = True
+                    else : 
+                        torn = seguent_jugador(torn)
 
     pygame.quit()
     sys.exit(0)
