@@ -421,7 +421,7 @@ def main():
         # MOUSEBUTTONDOWN a la part superior de la finestra, per triar una columna
         if event.type == pygame.QUIT:
             running = False
-        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+        elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and not game_over:
             col = handle_mouse_click(event.pos) # retorna el número de columna o None
             #commprovem que el clic sigui en espai i columna vàlid
             if col is not None and columna_disponible(board, col):
