@@ -86,6 +86,41 @@ screen = None   # per a pygame
 
 # =========================
 # Escriviu aquí les vostres funcions !!!!!!!!
+
+def crear_taulell(rows : int , cols : int) -> list[list[int]] : 
+    taulell = []
+    for i in range(rows) :
+        fila = [0] * cols
+        board.append(fila)
+    return taulell
+
+def escollir_jugador_inicial() -> int : 
+    inici = randint( 1 , 2 )
+    return inici
+
+def columna_disponible(board : list[list[int]] , columna : int) -> bool : 
+    #per veure que la columna estiugui en el rang comprovem que estigui dins dels limits de la longitud de les files
+    if 0 <= columna < len(board[0]) : 
+        #mirem la primera fila ja que si aquessta no es lliure les de sota tampoc
+        if board[0][columna] == 0 : 
+            return True
+        else : 
+            return False
+    else : 
+        return False
+
+def minim_disponible(board :list[list[int]] , columna : int) -> int | None : 
+   disponible = None
+   #truquem la funció anterior per provar la disponibilitat de la columna
+   if columna_disponible(board , columna) == True : 
+       for fila in range(len(board)) : 
+          #per trobar la fila disponible fem un bucle amb una comparacio del valor que colem cambia amb 0
+           if board[fila][columna] == 0: 
+               disponible = fila
+  #no fem cap else ja que si no es compleix la condició ja retorna none (d'aquesta manera indiquem que no hi ha disponibilitat a la columna)
+       return disponible
+
+
 def ask_yes_no(prompt: str) -> bool:
     pregunta = input(f"{prompt}  (y/n) : ") 
     pregunta = pregunta.lower()     
@@ -146,23 +181,24 @@ def get_config():
     * change_colors()
     * read_color()
     """
-
-    # PENDENT: afegeix tot el codi necessari
+    #establim valors predeterminats a les variables perque en cas de no voler cambiar la configuració aquesta funció retorni valors
+    jugador_1 = True 
+    jugador_2 = False 
+    colors_j1 = RED
+    colors_j2 = YELLOW
     if ask_yes_no( "vol cambiar la configuració per defecte?") == True : 
 
         if ask_yes_no("vol jugar contra la màquina?") == True : 
-            jugador_1 = 1
-            jugador_2 = None
-
+        #la resposta només cambia el valr boleà del jugador 2 ja que almenys sempre ha de jugar un humà    
+            jugador_2 = False
+            colors_j1 = read_color("Colors del jugador 1 " )
+            colors_j2 = read_color("Colors de la màquina " )
+        #encara que els colors es podrien demanar dora d'aquest if els demanem així per personalitzar el missatge amb màquina o jugador 2
         else:
-            jugador_1 = 1
-            jugador_2 = 2
-        
-        colors_j1 = read_color("Colors del jugador 1 " )
-        colors_j2 = read_color("Colors del jugador 2 " )
-
-        
-
+            jugador_2 = True
+            colors_j1 = read_color("Colors del jugador 1 " )
+            colors_j2 = read_color("Colors del jugador 2 " )
+    
     return jugador_1 , jugador_2 , colors_j1 , colors_j2
 
 # defineix aquí totes les funcions addicionals que calguin per a la configuració
@@ -280,7 +316,12 @@ def main():
     # ..... 
     # fes qualsevol configuració necessària, entrada d'usuari, etc.
     # pots preguntar opcions com colors, 2 o 1 jugadors, etc.
-    get_config() # actualment no fa res
+    board = crear_taulell(ROWS , COLS)
+
+    jugador_1 , jugador_2 , colors_j1 ,  colors_j2 = get_config()
+
+    vs_machine = not jugador_2
+
                 
     # inici de pygame — No cal tocar res aquí
     pygame.init()
