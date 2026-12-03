@@ -109,6 +109,17 @@ def columna_disponible(board : list[list[int]] , columna : int) -> bool :
     else : 
         return False
 
+def minim_disponible(board :list[list[int]] , columna : int) -> int | None : 
+   disponible = None
+   #truquem la funció anterior per provar la disponibilitat de la columna
+   if columna_disponible(board , columna) == True : 
+       for fila in range(len(board)) : 
+          #per trobar la fila disponible fem un bucle amb una comparacio del valor que colem cambia amb 0
+           if board[fila][columna] == 0: 
+               disponible = fila
+  #no fem cap else ja que si no es compleix la condició ja retorna none (d'aquesta manera indiquem que no hi ha disponibilitat a la columna)
+       return disponible
+
 
 def ask_yes_no(prompt: str) -> bool:
     pregunta = input(f"{prompt}  (y/n) : ") 
