@@ -120,6 +120,14 @@ def minim_disponible(board :list[list[int]] , columna : int) -> int | None :
   #no fem cap else ja que si no es compleix la condició ja retorna none (d'aquesta manera indiquem que no hi ha disponibilitat a la columna)
        return disponible
 
+def escollir_maquina_dumb(board : list[list[int]]) -> int : 
+     columna_A = randint( 0 , len(board[0]) -1 )
+     #fem el randint de 0 a len(board) - 1 per poder trobar columnes del 0 a 6 en aquest cas i no de 1 a 7
+     while not columna_disponible(board , columna_A) : 
+     #ens asegurem que la columna aleatoria estigui disponible
+         columna_A = randint(0 , len(board[0]) - 1)   
+     return columna_A
+
 
 def ask_yes_no(prompt: str) -> bool:
     pregunta = input(f"{prompt}  (y/n) : ") 
