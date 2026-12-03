@@ -88,17 +88,20 @@ screen = None   # per a pygame
 # Escriviu aquí les vostres funcions !!!!!!!!
 
 def crear_taulell(rows : int , cols : int) -> list[list[int]] : 
+"""Crea matrius amb dos parametres qu l'usuari introdueix (nombre de files , nombre de columnes)"""
     taulell = []
     for i in range(rows) :
         fila = [0] * cols
-        board.append(fila)
+        taulell.append(fila)
     return taulell
 
 def escollir_jugador_inicial() -> int : 
+"""Escolleix un nombre aleatori entre el 1 i el 2 per veure quin jugador té el torn inicial"""
     inici = randint( 1 , 2 )
     return inici
 
 def columna_disponible(board : list[list[int]] , columna : int) -> bool : 
+"""comprova si la columna introduïda té algún espai disponible"""
     #per veure que la columna estiugui en el rang comprovem que estigui dins dels limits de la longitud de les files
     if 0 <= columna < len(board[0]) : 
         #mirem la primera fila ja que si aquessta no es lliure les de sota tampoc
@@ -110,6 +113,7 @@ def columna_disponible(board : list[list[int]] , columna : int) -> bool :
         return False
 
 def minim_disponible(board :list[list[int]] , columna : int) -> int | None : 
+"""busca la fila que té un espai disponible i es troba més inferior en la matriu respecte la columna introduïda"""
    disponible = None
    #truquem la funció anterior per provar la disponibilitat de la columna
    if columna_disponible(board , columna) == True : 
@@ -120,7 +124,35 @@ def minim_disponible(board :list[list[int]] , columna : int) -> int | None :
   #no fem cap else ja que si no es compleix la condició ja retorna none (d'aquesta manera indiquem que no hi ha disponibilitat a la columna)
        return disponible
 
+def escollir_maquina_dumb(board : list[list[int]]) -> int : 
+"""escolleix una columna aleatoria qualsevol de la matriu assegurant que estigui amb algún espai disponible"""
+     columna_A = randint( 0 , len(board[0]) -1 )
+     #fem el randint de 0 a len(board) - 1 per poder trobar columnes del 0 a 6 en aquest cas i no de 1 a 7
+     while not columna_disponible(board , columna_A) : 
+     #ens asegurem que la columna aleatoria estigui disponible
+         columna_A = randint(0 , len(board[0]) - 1)   
+     return columna_A
 
+def posar_fitxa(board, fila, col, color, jugador):
+    board[fila][col] = jugador          
+#Primer s'assigna a l'espai el número del jugador
+    place_piece(col, fila, color)
+#Pintem la fitxa al pygame
+
+
+def seguent_jugador(jugador) : 
+    if jugador == 2 : 
+        return 1
+    elif jugador == 1 : 
+        return 2
+#Fem que si el jugador sigui el que no està jugant
+
+def empat(board) : 
+    for col in range(len(board[0])) : 
+        if columna_disponible(board, col) == True : 
+            return False
+    return True
+#Si hi ha alguna columna que encara quedi sense omplir
 def ask_yes_no(prompt: str) -> bool:
     pregunta = input(f"{prompt}  (y/n) : ") 
     pregunta = pregunta.lower()     
@@ -164,23 +196,8 @@ def read_color(prompt: str) -> tuple[int, int, int]:
     g = read_int_in_range(f"{prompt} -Verd(G) : " , 0 , 255)
     b = read_int_in_range(f"{prompt} -Blau(B) : " , 0 , 255)
     return (r , g , b)
-# Part 1: Configuració (es crida abans d'iniciar el bucle principal)
 def get_config():
-    """ PENDENT ALUMNES: Actualment NO FA RES. Hauria de preguntar a l'usuari si vol modificar condicions, com ara:
-    - 2 humans o humà vs màquina
-    - colors dels 2 jugadors
-    - mida del tauler (opcional)
-    - qualsevol altra cosa que vulguis... (opcional)
-        
-    Ha de retornar allò que hagi canviat (NO utilitzeu variables globals)
 
-    Esteu MOLT animats a reutilitzar funcions del laboratori 2, sempre que sigui possible, com ara:
-    * ask_yes_no()
-    * read_int_in_range()
-    * read_int_in_range_w_default()
-    * change_colors()
-    * read_color()
-    """
     #establim valors predeterminats a les variables perque en cas de no voler cambiar la configuració aquesta funció retorni valors
     jugador_1 = True 
     jugador_2 = False 
@@ -319,8 +336,20 @@ def main():
     board = crear_taulell(ROWS , COLS)
 
     jugador_1 , jugador_2 , colors_j1 ,  colors_j2 = get_config()
-
     vs_machine = not jugador_2
+    torn = escollir_jugador_inicial()
+    if torn == 1 : 
+        print("COMENÇA EL JUGADOR 1")
+
+    else : 
+
+        if not vs_machine: 
+            print("COMENÇA EL JUGADOR 2")
+
+        else: 
+            print("COMENÇA LA MÀQUINA")
+
+
 
                 
     # inici de pygame — No cal tocar res aquí
@@ -341,7 +370,7 @@ def main():
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             col = handle_mouse_click(event.pos) # retorna el número de columna o None
             if col is not None: # el/la jugador/a ha clicat triant una columna
-
+            
                 # PENDENT ALUMNES:
                 # comprova si la columna té espai lliure
                 # troba la fila lliure més baixa d'aquesta columna
