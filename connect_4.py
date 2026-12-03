@@ -133,7 +133,26 @@ def escollir_maquina_dumb(board : list[list[int]]) -> int :
          columna_A = randint(0 , len(board[0]) - 1)   
      return columna_A
 
+def posar_fitxa(board, fila, col, color, jugador):
+    board[fila][col] = jugador          
+#Primer s'assigna a l'espai el número del jugador
+    place_piece(col, fila, color)
+#Pintem la fitxa al pygame
 
+
+def seguent_jugador(jugador) : 
+    if jugador == 2 : 
+        return 1
+    elif jugador == 1 : 
+        return 2
+#Fem que si el jugador sigui el que no està jugant
+
+def empat(board) : 
+    for col in range(len(board[0])) : 
+        if columna_disponible(board, col) == True : 
+            return False
+    return True
+#Si hi ha alguna columna que encara quedi sense omplir
 def ask_yes_no(prompt: str) -> bool:
     pregunta = input(f"{prompt}  (y/n) : ") 
     pregunta = pregunta.lower()     
@@ -177,7 +196,6 @@ def read_color(prompt: str) -> tuple[int, int, int]:
     g = read_int_in_range(f"{prompt} -Verd(G) : " , 0 , 255)
     b = read_int_in_range(f"{prompt} -Blau(B) : " , 0 , 255)
     return (r , g , b)
-# Part 1: Configuració (es crida abans d'iniciar el bucle principal)
 def get_config():
 
     #establim valors predeterminats a les variables perque en cas de no voler cambiar la configuració aquesta funció retorni valors
@@ -318,8 +336,20 @@ def main():
     board = crear_taulell(ROWS , COLS)
 
     jugador_1 , jugador_2 , colors_j1 ,  colors_j2 = get_config()
-
     vs_machine = not jugador_2
+    torn = escollir_jugador_inicial()
+    if torn == 1 : 
+        print("COMENÇA EL JUGADOR 1")
+
+    else : 
+
+        if not vs_machine: 
+            print("COMENÇA EL JUGADOR 2")
+
+        else: 
+            print("COMENÇA LA MÀQUINA")
+
+
 
                 
     # inici de pygame — No cal tocar res aquí
@@ -340,7 +370,7 @@ def main():
         elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             col = handle_mouse_click(event.pos) # retorna el número de columna o None
             if col is not None: # el/la jugador/a ha clicat triant una columna
-
+            
                 # PENDENT ALUMNES:
                 # comprova si la columna té espai lliure
                 # troba la fila lliure més baixa d'aquesta columna
