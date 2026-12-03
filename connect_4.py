@@ -91,7 +91,7 @@ def crear_taulell(rows : int , cols : int) -> list[list[int]] :
     taulell = []
     for i in range(rows) :
         fila = [0] * cols
-        board.append(fila)
+        taulell.append(fila)
     return taulell
 
 def escollir_jugador_inicial() -> int : 
@@ -174,21 +174,7 @@ def read_color(prompt: str) -> tuple[int, int, int]:
     return (r , g , b)
 # Part 1: Configuració (es crida abans d'iniciar el bucle principal)
 def get_config():
-    """ PENDENT ALUMNES: Actualment NO FA RES. Hauria de preguntar a l'usuari si vol modificar condicions, com ara:
-    - 2 humans o humà vs màquina
-    - colors dels 2 jugadors
-    - mida del tauler (opcional)
-    - qualsevol altra cosa que vulguis... (opcional)
-        
-    Ha de retornar allò que hagi canviat (NO utilitzeu variables globals)
 
-    Esteu MOLT animats a reutilitzar funcions del laboratori 2, sempre que sigui possible, com ara:
-    * ask_yes_no()
-    * read_int_in_range()
-    * read_int_in_range_w_default()
-    * change_colors()
-    * read_color()
-    """
     #establim valors predeterminats a les variables perque en cas de no voler cambiar la configuració aquesta funció retorni valors
     jugador_1 = True 
     jugador_2 = False 
