@@ -88,6 +88,7 @@ screen = None   # per a pygame
 # Escriviu aquí les vostres funcions !!!!!!!!
 
 def crear_taulell(rows : int , cols : int) -> list[list[int]] : 
+"""Crea matrius amb dos parametres qu l'usuari introdueix (nombre de files , nombre de columnes)"""
     taulell = []
     for i in range(rows) :
         fila = [0] * cols
@@ -95,10 +96,12 @@ def crear_taulell(rows : int , cols : int) -> list[list[int]] :
     return taulell
 
 def escollir_jugador_inicial() -> int : 
+"""Escolleix un nombre aleatori entre el 1 i el 2 per veure quin jugador té el torn inicial"""
     inici = randint( 1 , 2 )
     return inici
 
 def columna_disponible(board : list[list[int]] , columna : int) -> bool : 
+"""comprova si la columna introduïda té algún espai disponible"""
     #per veure que la columna estiugui en el rang comprovem que estigui dins dels limits de la longitud de les files
     if 0 <= columna < len(board[0]) : 
         #mirem la primera fila ja que si aquessta no es lliure les de sota tampoc
@@ -110,6 +113,7 @@ def columna_disponible(board : list[list[int]] , columna : int) -> bool :
         return False
 
 def minim_disponible(board :list[list[int]] , columna : int) -> int | None : 
+"""busca la fila que té un espai disponible i es troba més inferior en la matriu respecte la columna introduïda"""
    disponible = None
    #truquem la funció anterior per provar la disponibilitat de la columna
    if columna_disponible(board , columna) == True : 
@@ -121,6 +125,7 @@ def minim_disponible(board :list[list[int]] , columna : int) -> int | None :
        return disponible
 
 def escollir_maquina_dumb(board : list[list[int]]) -> int : 
+"""escolleix una columna aleatoria qualsevol de la matriu assegurant que estigui amb algún espai disponible"""
      columna_A = randint( 0 , len(board[0]) -1 )
      #fem el randint de 0 a len(board) - 1 per poder trobar columnes del 0 a 6 en aquest cas i no de 1 a 7
      while not columna_disponible(board , columna_A) : 
